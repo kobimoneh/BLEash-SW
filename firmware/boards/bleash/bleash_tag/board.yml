@@ -1,0 +1,6 @@
+board:
+  name: bleash_tag
+  full_name: BLEash Tag
+  vendor: bleash
+  socs:
+    - name: nrf54l15

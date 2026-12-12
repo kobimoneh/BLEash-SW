@@ -1,0 +1,35 @@
+/*
+ * BLEash Tag (Tag_PCB). Pin map: SW README section 3.2.
+ * No button, no buzzer.
+ */
+/dts-v1/;
+
+#include "../common/bleash_nrf54l15_common.dtsi"
+
+/ {
+	compatible = "bleash,bleash-tag";
+	model = "BLEash Tag (nRF54L15)";
+
+	leds {
+		compatible = "gpio-leds";
+		/* D2 bicolor LED, both on P1. */
+		led_red: led_r {
+			gpios = <&gpio1 9 GPIO_ACTIVE_HIGH>;
+			label = "LED_R";
+		};
+		led_green: led_g {
+			gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+			label = "LED_G";
+		};
+	};
+
+	zephyr,user {
+		io-channels = <&adc 0>;
+	};
+
+	aliases {
+		led0 = &led_green;
+		led1 = &led_red;
+		mcuboot-led0 = &led_green;
+	};
+};

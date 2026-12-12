@@ -1,0 +1,14 @@
+identifier: bleash_tag/nrf54l15/cpuapp
+name: BLEash-tag-nRF54L15
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+sysbuild: true
+ram: 188
+flash: 1428
+supported:
+  - adc
+  - gpio
+  - pwm
+  - watchdog

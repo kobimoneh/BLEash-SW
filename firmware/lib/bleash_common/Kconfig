@@ -1,0 +1,22 @@
+menuconfig BLEASH_COMMON
+	bool "BLEash common library"
+	help
+	  Shared code for the BLEash Buzzer and Tag firmware.
+
+if BLEASH_COMMON
+
+config BLEASH_BATTERY
+	bool "Battery voltage measurement (SAADC, internal VDD)"
+	default y
+	depends on ADC
+
+config BLEASH_LED
+	bool "LED blink pattern engine"
+	default y
+	depends on GPIO
+
+module = BLEASH
+module-str = BLEash
+source "subsys/logging/Kconfig.template.log_config"
+
+endif

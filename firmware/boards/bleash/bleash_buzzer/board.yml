@@ -1,0 +1,6 @@
+board:
+  name: bleash_buzzer
+  full_name: BLEash Buzzer
+  vendor: bleash
+  socs:
+    - name: nrf54l15

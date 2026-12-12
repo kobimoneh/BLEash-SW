@@ -1,0 +1,105 @@
+/*
+ * BLEash Buzzer (Buzzer_PCB). Pin map: SW README section 3.1.
+ */
+/dts-v1/;
+
+#include "../common/bleash_nrf54l15_common.dtsi"
+#include <zephyr/dt-bindings/pwm/pwm.h>
+
+/ {
+	compatible = "bleash,bleash-buzzer";
+	model = "BLEash Buzzer (nRF54L15)";
+
+	leds {
+		compatible = "gpio-leds";
+		/* D3 bicolor LED. P2 pins: on/off only, no PWM. */
+		led_red: led_r {
+			gpios = <&gpio2 3 GPIO_ACTIVE_HIGH>;
+			label = "LED_R";
+		};
+		led_green: led_g {
+			gpios = <&gpio2 2 GPIO_ACTIVE_HIGH>;
+			label = "LED_G";
+		};
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+		button0: button_0 {
+			/* SW1 to GND. P1.08 can wake from System OFF. */
+			gpios = <&gpio1 8 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "BUTTON";
+			zephyr,code = <INPUT_KEY_0>;
+		};
+	};
+
+	zephyr,user {
+		io-channels = <&adc 0>;
+		/*
+		 * BZ1 is driven in antiphase from one PWM instance:
+		 *  ch0 = BUZZ_A (P1.02), ch1 = BUZZ_B (inverted).
+		 * Motor gate (Q1 AO3400A) on its own instance.
+		 */
+		pwms = <&pwm20 0 PWM_USEC(250) PWM_POLARITY_NORMAL>,
+		       <&pwm20 1 PWM_USEC(250) PWM_POLARITY_INVERTED>,
+		       <&pwm21 0 PWM_USEC(50) PWM_POLARITY_NORMAL>;
+		pwm-names = "buzz_a", "buzz_b", "motor";
+	};
+
+	aliases {
+		led0 = &led_green;
+		led1 = &led_red;
+		sw0 = &button0;
+		mcuboot-button0 = &button0;
+		mcuboot-led0 = &led_green;
+	};
+};
+
+&pinctrl {
+	/*
+	 * BUZZ_A = P1.02 (U1 pin 3), BUZZ_B = P1.03 (U1 pin 4).
+	 * BUZZ_B moved from P2.01 on 2026-12-12 so both sides can use PWM20.
+	 */
+	pwm20_default: pwm20_default {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 2)>,
+				<NRF_PSEL(PWM_OUT1, 1, 3)>;
+		};
+	};
+
+	pwm20_sleep: pwm20_sleep {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 2)>,
+				<NRF_PSEL(PWM_OUT1, 1, 3)>;
+			low-power-enable;
+		};
+	};
+
+	/* MOTOR_PWM = P1.14 */
+	pwm21_default: pwm21_default {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 14)>;
+		};
+	};
+
+	pwm21_sleep: pwm21_sleep {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 14)>;
+			low-power-enable;
+		};
+	};
+};
+
+&pwm20 {
+	status = "okay";
+	pinctrl-0 = <&pwm20_default>;
+	pinctrl-1 = <&pwm20_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&pwm21 {
+	status = "okay";
+	pinctrl-0 = <&pwm21_default>;
+	pinctrl-1 = <&pwm21_sleep>;
+	pinctrl-names = "default", "sleep";
+};

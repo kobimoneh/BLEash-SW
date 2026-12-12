@@ -1,0 +1,14 @@
+# Optional: use this folder as a west manifest so `west update` fetches the
+# exact nRF Connect SDK version BLEash is built and tested with.
+manifest:
+  remotes:
+    - name: ncs
+      url-base: https://github.com/nrfconnect
+  projects:
+    - name: nrf
+      repo-path: sdk-nrf
+      remote: ncs
+      revision: v3.4.3
+      import: true
+  self:
+    path: bleash-firmware
