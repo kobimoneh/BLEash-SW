@@ -47,6 +47,7 @@
 	};
 
 	aliases {
+		accel0 = &accel;
 		led0 = &led_green;
 		led1 = &led_red;
 		sw0 = &button0;
@@ -71,6 +72,22 @@
 		group1 {
 			psels = <NRF_PSEL(PWM_OUT0, 1, 2)>,
 				<NRF_PSEL(PWM_OUT1, 1, 3)>;
+			low-power-enable;
+		};
+	};
+
+	/* Accelerometer I2C: SCL = P1.11 (clock pin), SDA = P1.12. 4.7k pull-ups on board. */
+	i2c21_default: i2c21_default {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SCL, 1, 11)>,
+				<NRF_PSEL(TWIM_SDA, 1, 12)>;
+		};
+	};
+
+	i2c21_sleep: i2c21_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SCL, 1, 11)>,
+				<NRF_PSEL(TWIM_SDA, 1, 12)>;
 			low-power-enable;
 		};
 	};
@@ -102,4 +119,21 @@
 	pinctrl-0 = <&pwm21_default>;
 	pinctrl-1 = <&pwm21_sleep>;
 	pinctrl-names = "default", "sleep";
+};
+
+/* U2 LIS2DW12 accelerometer. SA0 = GND -> address 0x18. INT1 = P1.13, INT2 not connected. */
+&i2c21 {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	pinctrl-0 = <&i2c21_default>;
+	pinctrl-1 = <&i2c21_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	accel: lis2dw12@18 {
+		compatible = "st,lis2dw12";
+		reg = <0x18>;
+		irq-gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>;
+		int-pin = <1>;
+		status = "okay";
+	};
 };

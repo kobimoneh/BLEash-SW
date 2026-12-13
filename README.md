@@ -54,7 +54,10 @@ QFN48 pin → port mapping comes from the nRF54L15-QFAA symbol in the EasyEDA pr
 | LED_R | 14 | P2.03 | Red LED, on/off only |
 | GPIO3 / TP3 | 37 | P1.09 | Test pad (spare / debug) |
 | GPIO2 / TP2 | 38 | P1.10 | Test pad |
-| GPIO1 / TP1 | 39 | P1.11 | Test pad |
+| GPIO1 / TP1 | 7 | P1.06 | Test pad (moved from P1.11 on 2026-12-13) |
+| ACC_SCL | 39 | P1.11 | I2C21 SCL to U2 LIS2DW12 (clock pin) |
+| ACC_SDA | 40 | P1.12 | I2C21 SDA to U2 |
+| ACC_INT1 | 41 | P1.13 | LIS2DW12 INT1, GPIOTE20, can wake from System OFF |
 | MOTOR_PWM | 42 | P1.14 | Motor gate (AO3400A), PWM20/21 |
 | XL1/XL2 | 1, 2 | P1.00/P1.01 | 32.768 kHz crystal |
 
@@ -163,6 +166,7 @@ The Programmer has no MCU. The software side is:
 - Range test: RSSI vs. distance indoors and outdoors to set the thresholds (SW-5).
 
 ## 9. Open questions for Kobi
+0. **Accelerometer (U2 LIS2DW12, added 2026-12-13):** what should it do? Options: wake the Buzzer from OFF on motion, auto-sleep when it lies still, or tap to silence. The board devicetree has it (I2C21, address 0x18), but no app logic uses it yet.
 1. Is the assumed behavior in §1 right (Buzzer alerts when the Tag gets too far away)? Or is it the other way around, or something else?
 2. One Buzzer per Tag, or can one Buzzer watch several Tags?
 3. Alert trigger: link loss only, or also an adjustable distance (RSSI)?

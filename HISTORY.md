@@ -1,5 +1,9 @@
 # BLEash Software – Change History
 
+## 2026-12-13
+- **Buzzer accelerometer:** Added U2 ST LIS2DW12 to the Buzzer devicetree: I2C21 (TWIM) with SCL P1.11 and SDA P1.12 at 400 kHz, address 0x18 (SA0 = GND), INT1 on P1.13. Alias `accel0`. The driver builds with `CONFIG_SENSOR`/`CONFIG_LIS2DW12`, but the app doesn't enable it yet (the feature is TBD).
+- **Buzzer TP1/GPIO1** moved from P1.11 to P1.06. Pin map updated.
+
 ## 2026-12-12 (evening)
 - **BUZZ_B → P1.03** (U1 pin 4), from the hardware change. Buzzer DTS: PWM20 OUT1 = P1.03 (was a P1.06 placeholder). BUZZ_A on P1.02 and BUZZ_B on P1.03 give differential antiphase drive.
 - **Crystals:** Y101 Epson FC-12M 32.768 kHz CL 9 pF, Y102 Epson FA-128 32 MHz CL 8 pF, same on both boards. Internal load caps set to 17 pF (LFXO) and 13 pF (HFXO) per pin. Verify by measuring frequency on the first boards.
