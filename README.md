@@ -1,3 +1,5 @@
+> **Moved:** this repo is archived. BLEash now lives in [kobimoneh/bleash](https://github.com/kobimoneh/bleash) under `SW/`, with this repo's full history.
+
 # BLEash – Software
 
 Software design for the three BLEash boards: **Buzzer** and **Tag** (nRF54L15 firmware) and the **Programmer** (host-side tools only, it has no MCU).
